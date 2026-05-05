@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ============================================
+   BSR Solar Security Systems — Global Styles
+   ============================================ */
+
+@theme {
+  /* Solar-themed color palette */
+  --color-solar-deep: #0a1628;
+  --color-solar-navy: #0f2447;
+  --color-solar-blue: #1a3a6b;
+  --color-solar-light-blue: #2563eb;
+  --color-solar-gold: #f59e0b;
+  --color-solar-yellow: #fbbf24;
+  --color-solar-warm: #fef3c7;
+  --color-solar-white: #ffffff;
+  --color-solar-gray-50: #f8fafc;
+  --color-solar-gray-100: #f1f5f9;
+  --color-solar-gray-200: #e2e8f0;
+  --color-solar-gray-300: #cbd5e1;
+  --color-solar-gray-400: #94a3b8;
+  --color-solar-gray-500: #64748b;
+  --color-solar-gray-600: #475569;
+  --color-solar-gray-700: #334155;
+  --color-solar-gray-800: #1e293b;
+  --color-solar-gray-900: #0f172a;
+
+  /* Font families */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Smooth scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-solar-white);
+  color: var(--color-solar-gray-800);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-solar-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-solar-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-solar-navy);
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-solar-gold);
+  color: var(--color-solar-deep);
+}
+
+/* ============================================
+   Utility Animations
+   ============================================ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Glass morphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-dark {
+  background: rgba(10, 22, 40, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Telugu font rendering helper */
+.telugu {
+  font-feature-settings: "kern" 1;
+  line-height: 1.8;
+}
